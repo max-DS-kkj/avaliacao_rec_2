@@ -41,7 +41,15 @@ public class ControleFinanceiro {
                     // Arrume 1: Verifique se 'valorReceita' é menor ou igual a zero.
                         // Se for, mostre uma mensagem de erro.
                         // Senão, some 'valorReceita' nas variáveis 'saldo' e 'totalReceitas' e avise que deu certo.
+                    
+                if(valorReceita <= 0 ){
+                    System.out.println("Saldo insuficiente");
 
+                } else{
+                    valorReceita = saldo + totalReceitas;
+                    System.out.println ("Saldo disponivel");
+
+                }                
                     break;
 
                 case 2:
