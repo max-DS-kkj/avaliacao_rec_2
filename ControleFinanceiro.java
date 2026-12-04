@@ -68,8 +68,15 @@ public class ControleFinanceiro {
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
 
-                    
-
+                        if(valorDespesa <= 0){
+                            System.out.println("valor invalido");
+                        }else if(valorDespesa > saldo) {
+                                System.out.println("saldo suficiente");
+                        }else{
+                            saldo -= valorDespesa
+                            valorDespesa + totalDespesas
+                            historicoDespesas = historicoDespesas + "-" + nomeDespesa + ": R$" + valorDespesa + "\n";
+                        }
 
 
                     break;
@@ -89,7 +96,7 @@ public class ControleFinanceiro {
                             System.out.println("erro");
                         
                         }else {
-                            valorMeta = objetivoMeta
+                            valorMeta = objetivoMeta;
                             System.out.println("sucesso");
                         }
 
