@@ -121,7 +121,7 @@ public class ControleFinanceiro {
                             // - Some 'valorGuardar' em 'guardadoMeta'
                             // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário!
 
-                    }
+                    
 
                     if(valorGuardar <= 0){
                         System.out.println("erro");
@@ -130,14 +130,58 @@ public class ControleFinanceiro {
                         System.out.println("saldo insuficiente");
 
                     }else{
-                        valorGuardar + guardadoMeta;
-                        guardadoMeta >= objetivoMeta;
-}
+                        saldo -= valorGuardar;
+                        guardadoMeta += valorGuardar;
 
+                    if(guardadoMeta >= objetivoMeta){
+                        System.out.println("Meus parabens");
+                    }
+                  }
+                }
                     break;
 
                 case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída:
+                    double restante = objetivoMeta - guardadoMeta;
+                    if (restante < 0) {
+                        restante = 0;
+                    }
+                    
+                    double progresso = 0;
+                    if (objetivoMeta > 0) {
+                        progresso = (guardadoMeta / objetivoMeta) * 100;
+                    }
+                    
+                    String status = "Em andamento";
+                    if (objetivoMeta > 0 && guardadoMeta >= objetivoMeta) {
+                        status = "Concluída!";
+                    }
 
+                    System.out.println("\n==========================================");
+                    System.out.println("        RELATÓRIO FINANCEIRO FINAL");
+                    System.out.println("==========================================");
+                    System.out.println("Receita Total: R$ " + totalReceitas);
+                    System.out.println("------------------------------------------");
+                    System.out.println("DESPESAS PAGAS:");
+                    if (historicoDespesas.equals("")) {
+                        System.out.println(" - Nenhuma despesa paga");
+                    } else {
+                        System.out.print(historicoDespesas);
+                    }
+                    System.out.println("Total de Despesas: R$ " + totalDespesas);
+                    System.out.println("------------------------------------------");
+                    System.out.println("META FINANCEIRA: " + nomeMeta);
+                    System.out.println(" - Valor Objetivo: R$ " + objetivoMeta);
+                    System.out.println(" - Valor Guardado: R$ " + guardadoMeta);
+                    System.out.println(" - Valor Restante: R$ " + restante);
+                    System.out.println(" - Progresso: " + progresso + "%");
+                    System.out.println(" - Status: " + status);
+                    System.out.println("------------------------------------------");
+                    System.out.println("SALDO DISPONÍVEL EM CONTA: R$ " + saldo);
+                    System.out.println("==========================================");
+
+                    if (opcao == 6) {
+                        System.out.println("Sistema encerrado.");
+                    }
                     break;
                 case 6:                    
                     double restante = 0;  // Arrume: Substitua o 0 pelo cálculo: objetivoMeta menos guardadoMeta
