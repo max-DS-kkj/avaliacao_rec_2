@@ -68,13 +68,15 @@ public class ControleFinanceiro {
                         // - Some 'valorDespesa' em 'totalDespesas'
                         // - Adicione na lista: historicoDespesas = historicoDespesas + " - " + nomeDespesa + ": R$ " + valorDespesa + "\n";
 
-                        if(valorDespesa <= 0){
+                        if (valorDespesa <= 0){
                             System.out.println("valor invalido");
-                        }else if(valorDespesa > saldo) {
+
+                        } else if (valorDespesa > saldo) {
                                 System.out.println("saldo suficiente");
-                        }else{
-                            saldo -= valorDespesa
-                            valorDespesa + totalDespesas
+
+                        } else {
+                            saldo -= valorDespesa;
+                            valorDespesa += totalDespesas;
                             historicoDespesas = historicoDespesas + "-" + nomeDespesa + ": R$" + valorDespesa + "\n";
                         }
 
@@ -120,6 +122,18 @@ public class ControleFinanceiro {
                             // - Verifique se 'guardadoMeta' >= 'objetivoMeta' para dar os parabéns ao usuário!
 
                     }
+
+                    if(valorGuardar <= 0){
+                        System.out.println("erro");
+
+                    }else if (valorGuardar > saldo){
+                        System.out.println("saldo insuficiente");
+
+                    }else{
+                        valorGuardar + guardadoMeta;
+                        guardadoMeta >= objetivoMeta;
+}
+
                     break;
 
                 case 5: // Arrume 5: Calcule quanto falta para a meta e a porcentagem concluída:
